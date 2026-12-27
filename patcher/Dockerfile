@@ -66,6 +66,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update \
 
 COPY --from=builder --chown=app:app /app/patcher/.venv /app/patcher/.venv
 COPY --from=cscope-builder /usr/local/bin/cscope /usr/local/bin/cscope
+COPY --from=cscope-builder /cscope/COPYING /usr/share/doc/cscope/COPYING
 COPY common/container-entrypoint.sh /container-entrypoint.sh
 
 WORKDIR /app/patcher

@@ -51,6 +51,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=cscope-builder /usr/local/bin/cscope /usr/local/bin/cscope
+COPY --from=cscope-builder /cscope/COPYING /usr/share/doc/cscope/COPYING
 COPY --from=builder --chown=app:app /app/.venv /app/.venv
 COPY common/container-entrypoint.sh /container-entrypoint.sh
 ENV PATH=/app/.venv/bin:$PATH
