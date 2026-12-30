@@ -62,6 +62,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update \
     && rm -rf /var/lib/apt/lists/*
 ENV PYTHON_WASM_BUILD_PATH="/python-3.12.0.wasm"
 COPY --from=cscope-builder /usr/local/bin/cscope /usr/local/bin/cscope
+COPY --from=cscope-builder /cscope/COPYING /usr/share/doc/cscope/COPYING
 COPY --from=builder /app/seed-gen/.venv /app/seed-gen/.venv
 COPY common/container-entrypoint.sh /container-entrypoint.sh
 
