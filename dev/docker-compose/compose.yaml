@@ -21,18 +21,13 @@ services:
       - ../../node_data_storage/:/node_data
 
   redis:
-    image: redis:7.4.2
+    # Use a fresh local volume. Valkey cannot read Redis 7.4 data files.
+    image: valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
     restart: always
     ports:
       - '127.0.0.1:6379:6379'
-    # NOTE: Do not use the configuration file for now, so every time you restart
-    # the container, it will reset the redis instance
-    # command: redis-server /mount/redis.conf
-    # volumes:
-      # - cache:/data
-      # - ../../redis:/mount
     healthcheck:
-      test: [ "CMD-SHELL", "redis-cli ping | grep PONG" ]
+      test: [ "CMD-SHELL", "valkey-cli ping | grep PONG" ]
       interval: 1s
       timeout: 3s
       retries: 5
