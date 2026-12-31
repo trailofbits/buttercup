@@ -90,7 +90,6 @@ jobs:
         env:
           BUTTERCUP_NS: ${{ env.BUTTERCUP_NAMESPACE }}
           OPENAI_KEY: ${{ secrets.OPENAI_API_KEY }}
-          ANTHROPIC_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
           LF_HOST: ${{ secrets.LANGFUSE_HOST }}
           LF_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
@@ -109,7 +108,6 @@ jobs:
           cp ../.github/ci-env.template ./env
           write_var BUTTERCUP_NAMESPACE  "$BUTTERCUP_NS"
           write_var OPENAI_API_KEY       "$OPENAI_KEY"
-          write_var ANTHROPIC_API_KEY    "$ANTHROPIC_KEY"
           write_var GEMINI_API_KEY       "$GEMINI_KEY"
           write_var LANGFUSE_HOST        "$LF_HOST"
           write_var LANGFUSE_PUBLIC_KEY  "$LF_PUBLIC_KEY"
